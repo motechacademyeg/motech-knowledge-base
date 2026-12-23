@@ -1,0 +1,9 @@
+{
+  "name": "motech-knowledge-base",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "قاعدة معرفة عربية صغيرة للفريق: مقالات وبحث عربي وتصدير Markdown — في المتصفح.",
+  "scripts": { "test": "node --test" },
+  "license": "MIT"
+}

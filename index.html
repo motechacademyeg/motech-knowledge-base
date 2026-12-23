@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>قاعدة معرفة للفريق — مقالات وبحث عربي | مو تك</title>
+<meta name="description" content="اجمع أسئلة الفريق المتكررة والسياسات في مكان واحد، ابحث فيها بالعربي، وصدّرها Markdown — في المتصفح، من غير سيرفر.">
+<style>
+  :root { --ink:#12171f; --muted:#5d6b7d; --line:#dfe5ec; --bg:#eef1f5; --card:#fff; --brand:#0f7a5f; --brand-soft:#e6f4ef; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",system-ui,sans-serif; line-height:1.7; }
+  header.bar { display:flex; align-items:center; gap:12px; padding:16px 20px; max-width:1160px; margin:0 auto; }
+  .mark { width:40px; height:40px; border-radius:12px; background:var(--brand); color:#fff; display:grid; place-items:center; font-weight:700; }
+  header h1 { font-size:19px; margin:0; }
+  header p { margin:0; font-size:12.5px; color:var(--muted); }
+  .layout { max-width:1160px; margin:0 auto; padding:0 20px 40px; display:grid; gap:18px; grid-template-columns:minmax(0,1fr); }
+  @media (min-width:920px) { .layout { grid-template-columns:minmax(0,340px) minmax(0,1fr); align-items:start; } }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px; min-width:0; }
+  .card h2 { font-size:15px; margin:0 0 10px; }
+  input, textarea, select { width:100%; font:inherit; font-size:13.5px; padding:9px 11px; border:1px solid var(--line); border-radius:10px; background:#fbfcfd; color:var(--ink); }
+  textarea { min-height:220px; resize:vertical; line-height:1.8; }
+  label { display:block; font-size:12.5px; color:var(--muted); margin:10px 0 4px; }
+  .btn { padding:10px 14px; border-radius:10px; border:0; font:inherit; font-weight:600; font-size:13px; cursor:pointer; }
+  .btn.primary { background:var(--brand); color:#fff; }
+  .btn.ghost { background:var(--brand-soft); color:var(--brand); }
+  .btn.line { background:#fff; border:1px solid var(--line); color:#3d4a57; }
+  .search-row { display:flex; gap:8px; }
+  .list { list-style:none; margin:12px 0 0; padding:0; display:grid; gap:8px; max-height:60vh; overflow:auto; }
+  .list li { border:1px solid var(--line); border-radius:12px; padding:10px; background:#fafbfd; cursor:pointer; }
+  .list li[aria-current="true"] { border-color:var(--brand); background:var(--brand-soft); }
+  .list .t { font-weight:700; font-size:13.5px; }
+  .list .m { font-size:11.5px; color:var(--muted); }
+  .tags { display:flex; gap:5px; flex-wrap:wrap; margin-top:5px; }
+  .tag { font-size:11px; background:#eef2f6; border-radius:6px; padding:1px 7px; color:#3d4a57; }
+  .empty { color:var(--muted); font-size:13px; margin-top:12px; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
+  .row .btn { flex:1; min-width:120px; }
+  .stats { font-size:12px; color:var(--muted); margin-top:10px; }
+  .import { margin-top:14px; }
+  .hint { font-size:12px; color:var(--muted); margin:6px 0 0; }
+  footer.site { max-width:1160px; margin:0 auto; padding:0 20px 40px; font-size:12.5px; color:var(--muted); text-align:center; }
+  footer.site a { color:var(--muted); }
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="mark">م</div>
+  <div>
+    <h1>قاعدة معرفة الفريق</h1>
+    <p>أسئلة متكررة وسياسات في مكان واحد — بحث عربي فوري، وتصدير Markdown.</p>
+  </div>
+</header>
+
+<div class="layout">
+  <div class="card">
+    <h2>المقالات</h2>
+    <div class="search-row">
+      <input type="text" id="search" placeholder="ابحث… (مثال: اجازة، سفر، راتب)">
+      <button class="btn ghost" id="new">جديد</button>
+    </div>
+    <ul class="list" id="list"></ul>
+    <p class="empty" id="empty" hidden>مفيش مقالات لسه. اضغط "جديد" واكتب أول واحدة.</p>
+    <p class="stats" id="stats"></p>
+    <div class="row">
+      <button class="btn line" id="export">صدّر Markdown</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 id="editor-title">مقال جديد</h2>
+    <label for="title">العنوان</label>
+    <input type="text" id="title" placeholder="مثال: سياسة الإجازة السنوية">
+    <label for="tags">الوسوم (افصل بفاصلة)</label>
+    <input type="text" id="tags" placeholder="موارد بشرية، سياسات">
+    <label for="body">المحتوى</label>
+    <textarea id="body" placeholder="اكتب الشرح هنا. سطر فاضي بين الفقرات."></textarea>
+    <div class="row">
+      <button class="btn primary" id="save">حفظ المقال</button>
+      <button class="btn line" id="delete">حذف</button>
+    </div>
+    <p class="hint">البيانات محفوظة في متصفحك بس — نزّل نسخة Markdown لو محتاج تحتفظ بيها أو تشاركها.</p>
+
+    <div class="import">
+      <label for="import-text">استيراد Markdown (كل عنوان ## يبقى مقال)</label>
+      <textarea id="import-text" style="min-height:110px" placeholder="## عنوان المقال&#10;نص المقال…"></textarea>
+      <button class="btn line" id="import" style="width:100%;margin-top:8px">استورد</button>
+    </div>
+  </div>
+</div>
+
+<footer class="site">أداة مجانية من مو تك · <a href="https://github.com/motechacademyeg">GitHub</a></footer>
+
+<script type="module" src="./app.js"></script>
+</body>
+</html>
